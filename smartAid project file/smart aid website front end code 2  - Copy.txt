@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Aid - Emergency Response System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES: Theme colors store karne ke liye --- */
+        :root {
+            --primary-red: #e74c3c;
+            --dark-blue: #2c3e50;
+            --light-bg: #f8f9fa;
+        }
+
+        /* Basic Reset: Browser ke default margins aur padding khatam karne ke liye */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Body design: Pure page ko center mein laane ke liye */
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Main App Card Container: Jahan sab pages display honge */
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 450px;
+            min-height: 550px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            padding: 40px;
+            position: relative;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        /* Page default hidden rakhne ke liye */
+        .page {
+            display: none; 
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Sirf 'active' class wale page ko dikhane ke liye */
+        .page.active {
+            display: block; 
+        }
+
+        /* Animation effect jab page load/switch ho */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography styles */
+        h1 { color: var(--primary-red); font-weight: 700; margin-bottom: 10px; font-size: 28px; }
+        p { color: #666; font-size: 14px; margin-bottom: 25px; }
+
+        /* Button styles */
+        .btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            display: block;
+            text-decoration: none;
+        }
+
+        .btn:hover { background: #c0392b; transform: scale(1.02); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-red); color: var(--primary-red); }
+        .btn-outline:hover { background: var(--primary-red); color: white; }
+
+        /* Input fields styling */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* Service Cards Grid Layout */
+        .service-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        /* Individual Service Box Style */
+        .service-item {
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-item:hover { background: #fff5f5; border-color: var(--primary-red); }
+        .service-item i { font-size: 24px; color: var(--primary-red); }
+        .service-item span { font-weight: 600; color: var(--dark-blue); }
+
+        /* Confirmation page icon animation */
+        .success-icon {
+            font-size: 70px;
+            color: #27ae60;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        
+        <div id="page-home" class="page active">
+            <i class="fa-solid fa-house-medical" style="font-size: 50px; color: var(--primary-red); margin-bottom: 15px;"></i>
+            <h1>Smart Aid</h1>
+            <p>Your instant connection to emergency services. Faster. Smarter. Safer.</p>
+            <div style="margin-top: 50px;">
+                <button class="btn" onclick="showPage('page-auth')">Get Started</button>
+                <button class="btn btn-outline" onclick="showPage('page-auth')">Existing Member</button>
+            </div>
+        </div>
+
+        <div id="page-auth" class="page">
+            <h1>Identity Check</h1>
+            <p>Enter your details to proceed securely.</p>
+            <form onsubmit="return handleAuth(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Create Password" required>
+                <button type="submit" class="btn">Login & Continue</button>
+                <a href="#" style="font-size: 12px; color: #888;" onclick="showPage('page-home')">Go Back</a>
+            </form>
+        </div>
+
+        <div id="page-services" class="page">
+            <h1>Emergency Type</h1>
+            <p>Select the service you need immediately.</p>
+            <div class="service-grid">
+                <div class="service-item" onclick="requestHelp('Fire Brigade')">
+                    <i class="fa-solid fa-fire-extinguisher"></i>
+                    <span>Fire Brigade</span>
+                </div>
+                <div class="service-item" onclick="requestHelp('Police')">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Police Force</span>
+                </div>
+                <div class="service-item" onclick="requestHelp('Ambulance')">
+                    <i class="fa-solid fa-truck-medical"></i>
+                    <span>Medical Ambulance</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-confirm" class="page">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h1 id="selected-service-title">Request Sent!</h1>
+            <p style="font-size: 18px; color: #27ae60; font-weight: 600;">Help is on the way!</p>
+            <p>We have tracked your location. Please stay where you are, a professional team is arriving shortly.</p>
+            <button class="btn btn-outline" onclick="location.reload()">Cancel / End Session</button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // Function: Page Switching Logic
+        // Ye function sabhi pages ko hide karta hai aur sirf selected page ko show karta hai
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active')); // Sabse 'active' class hatayi
+
+            document.getElementById(pageId).classList.add('active'); // Naye page par 'active' class di
+        }
+
+        // Function: Handle Login form
+        // Form submit hone par page ko refresh hone se rokkta hai (preventDefault)
+        function handleAuth(event) {
+            event.preventDefault(); 
+            showPage('page-services'); // Login ke baad service page par le jaata hai
+            return false;
+        }
+
+        // Function: Final Service Request
+        // User ki choice ke mutabiq UI update karta hai
+        function requestHelp(serviceName) {
+            document.getElementById('selected-service-title').innerText = serviceName + " Dispatched";
+            showPage('page-confirm'); // Confirm page dikhata hai
+        }
+    </script>
+
+</body>
+</html>
